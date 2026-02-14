@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day Northstars</title>
+    
+    <!-- Google Fonts Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- General Styles --- */
+        :root {
+            --primary: #e91e63; /* Stronger Pink */
+            --primary-light: #fce4ec;
+            --secondary: #ff4081;
+            --text-dark: #2c3e50;
+            --text-light: #555;
+            --card-bg: #ffffff;
+            --bg-color: #fff0f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            /* Subtle dotted pattern */
+            background-image: radial-gradient(#e91e63 1px, transparent 1px);
+            background-size: 25px 25px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding-bottom: 40px;
+        }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+            animation: fadeInDown 1s ease-out;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p.subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Card Grid --- */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.08);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 2px solid transparent;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.2);
+            border-color: var(--primary-light);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .click-hint {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-top: auto;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .click-hint {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Modal / Overlay --- */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 240, 245, 0.95); /* Light pink overlay */
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 50px;
+            border-radius: 25px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1002;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-height: 85vh;
+            overflow-y: auto;
+            border-top: 6px solid var(--primary);
+        }
+
+        .overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ccc;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: var(--primary);
+        }
+
+        .message-text {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin: 25px 0;
+            white-space: pre-wrap; /* Preserves line breaks */
+            text-align: left; /* Left align long text for better readability */
+        }
+
+        /* --- Animation Containers --- */
+        .anim-container {
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        /* 1. Flower Animation */
+        .big-flower {
+            font-size: 8rem;
+            animation: bloomRotate 5s infinite ease-in-out;
+            display: inline-block;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        @keyframes bloomRotate {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(10deg); }
+        }
+
+        /* 2. Fire Animation */
+        .fire-container {
+            display: flex;
+            gap: 5px;
+            align-items: flex-end;
+            height: 120px;
+        }
+        .flame {
+            font-size: 4rem;
+            animation: flicker 0.4s infinite alternate;
+        }
+        .flame:nth-child(2) { font-size: 5.5rem; animation-delay: 0.1s; }
+        .flame:nth-child(3) { font-size: 4rem; animation-delay: 0.2s; }
+        .flame:nth-child(4) { font-size: 3rem; animation-delay: 0.3s; }
+
+        @keyframes flicker {
+            0% { transform: scale(1) translateY(0) rotate(-2deg); opacity: 0.9; }
+            100% { transform: scale(1.1) translateY(-8px) rotate(2deg); opacity: 1; }
+        }
+
+        /* 3. Danger (Eyes & Knives) */
+        .danger-zone {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .eyes {
+            font-size: 3.5rem;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: lookAround 3s infinite ease-in-out;
+        }
+        .knives {
+            font-size: 4.5rem;
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+        .knife {
+            animation: stab 1.2s infinite alternate ease-in-out;
+        }
+        .knife:last-child { animation-delay: 0.6s; transform: scaleX(-1); }
+
+        @keyframes lookAround {
+            0%, 100% { transform: translateX(-60%) rotate(-5deg); }
+            50% { transform: translateX(-40%) rotate(5deg); }
+        }
+        @keyframes stab {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(15px) rotate(15deg); }
+        }
+
+        /* 4. Love Zone (Hearts & Flowers) */
+        .love-rain {
+            font-size: 3rem;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 1.5s infinite;
+        }
+        .center-heart { font-size: 6rem; color: #e91e63; z-index: 2; }
+        .floating-item {
+            position: absolute;
+            font-size: 3.5rem;
+            animation: float 4s infinite ease-in-out;
+        }
+        .f1 { top: 0; left: 10%; animation-delay: 0s; }
+        .f2 { top: 20px; right: 10%; animation-delay: 1.5s; }
+        .f3 { bottom: 0; left: 20%; animation-delay: 2.5s; font-size: 2.5rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 5. Just Eyes */
+        .just-eyes {
+            font-size: 7rem;
+            animation: blink 4s infinite;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+        }
+        @keyframes blink {
+            0%, 48%, 52%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); }
+        }
+
+        /* --- Canvas for Confetti --- */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .card-container { grid-template-columns: 1fr; }
+            .modal-content { padding: 30px 20px; width: 95%; }
+            .message-text { font-size: 1.1rem; text-align: left; }
+            .card { min-height: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy Valentine's Day Northstars</h1>
+        <p class="subtitle">Click a card to reveal your message</p>
+    </header>
+
+    <main class="card-container" id="cardGrid">
+        <!-- Cards will be injected here by JavaScript -->
+    </main>
+
+    <!-- Canvas for confetti effect -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- The Modal Overlay -->
+    <div class="overlay" id="overlay">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeOverlay()">&times;</button>
+            <div id="anim-stage" class="anim-container">
+                <!-- Specific animation elements go here -->
+            </div>
+            <div id="message-display" class="message-text">
+                <!-- Message goes here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure for the 8 Cards
+        const cardsData = [
+            {
+                name: "Evelyn",
+                icon: "🌹",
+                text: "Panayaamo Evelyn. 🌹\n\nWishing you a day as beautiful and radiant as your spirit. May your year be filled with endless love, laughter, and the warmest moments. You truly light up the office!",
+                type: "flower" // Added flower for her too since we added beautiful words
+            },
+            {
+                name: "Idal",
+                icon: "👧",
+                text: "Guzel kirmizi kiz... 🌸\n\nHappy Valentine's Day to the youngest, but hands down the most beautiful person in the office! Keep shining bright and spreading those good vibes. We appreciate you!",
+                type: "standard"
+            },
+            {
+                name: "Fulden",
+                icon: "🌺",
+                text: "Happy Valentine's Day to the absolute soul of this company. ❤️\n\nYou deserve all the love in the world, canim. 🌸 Here is a flower from me to you... but please, don't let Olly eat it!",
+                type: "flower"
+            },
+            {
+                name: "Rojda",
+                icon: "🤪",
+                text: "Rojdaa! 🤪\n\nHappy Valentine's Day to the craziest person in the office. I sincerely hope your love life is better than your English grammar, because a special person like you deserves something extraordinary!",
+                type: "standard"
+            },
+            {
+                name: "Svetlana",
+                icon: "🔥",
+                text: "Happy Valentine's Day to the most powerful Slavic woman I know! 💪\n\nI hope your next relationship is just as fiery and intense as your head gets when you're angry. Stay hot! 🔥",
+                type: "fire"
+            },
+            {
+                name: "Daryna & Andrea",
+                icon: "👀",
+                text: "Oww, you clicked?! 👀\n\nBut wait, you guys are MARRIED, right?! Okay, don't worry, I won't tell your husbands... or will I? 🤫\n\nAnyway, Happy Valentine's Day! Say hi to your husbands from me.",
+                type: "danger"
+            },
+            {
+                name: "Tamara",
+                icon: "👑",
+                text: "Happy Valentine's Day to the greatest woman in the Middle East and the entire world! 🌍\n\nYour beautiful heart is the glue holding this company together. I wish you the happiest days, years, and an eternity with the greatest man on the planet, Master Jimmy. ❤️\n\nWe miss having you around—come back soon!",
+                type: "love"
+            },
+            {
+                name: "Tobi & Emmanuel",
+                icon: "🌈",
+                text: "Okay, you clicked... for some reason?! 🚨\n\nYou just opened a Valentine's card from another man! Listen, Tobey: you're married, have a son, and you're bigger than me, so I can say nothing but 'MAY GOD GUIDE YOU BACK.' 🙏\n\nNow, Emmanuel, my dear friend and future housemate... I love you, brother, but after you clicked this, I have just one question...\n\nWHY ARE YOU GAY?! 👀",
+                type: "eyes"
+            }
+        ];
+
+        const grid = document.getElementById('cardGrid');
+        const overlay = document.getElementById('overlay');
+        const messageDisplay = document.getElementById('message-display');
+        const animStage = document.getElementById('anim-stage');
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // 1. Generate Cards
+        cardsData.forEach((card, index) => {
+            const cardEl = document.createElement('article');
+            cardEl.className = 'card';
+            cardEl.innerHTML = `
+                <span class="card-icon">${card.icon}</span>
+                <h3>${card.name}</h3>
+                <div class="click-hint">TAP TO OPEN</div>
+            `;
+            cardEl.addEventListener('click', () => openCard(index));
+            grid.appendChild(cardEl);
+        });
+
+        // 2. Overlay Logic
+        function openCard(index) {
+            const data = cardsData[index];
+            
+            // Set Text
+            messageDisplay.textContent = data.text;
+            
+            // Clear previous animations
+            animStage.innerHTML = '';
+            
+            // Set Specific Animation based on type
+            switch(data.type) {
+                case 'flower':
+                    animStage.innerHTML = `<div class="big-flower">🌸</div>`;
+                    break;
+                case 'fire':
+                    animStage.innerHTML = `
+                        <div class="fire-container">
+                            <span class="flame">🔥</span>
+                            <span class="flame">🔥</span>
+                            <span class="flame">🔥</span>
+                            <span class="flame">🔥</span>
+                        </div>`;
+                    break;
+                case 'danger':
+                    animStage.innerHTML = `
+                        <div class="danger-zone">
+                            <div class="eyes">👀</div>
+                            <div class="knives">
+                                <span class="knife">🔪</span>
+                                <span class="knife">🔪</span>
+                            </div>
+                        </div>`;
+                    break;
+                case 'love':
+                    animStage.innerHTML = `
+                        <div class="love-rain">
+                            <span class="floating-item f1">🌹</span>
+                            <span class="center-heart">❤️</span>
+                            <span class="floating-item f2">💖</span>
+                            <span class="floating-item f3">✨</span>
+                        </div>`;
+                    break;
+                case 'eyes':
+                    animStage.innerHTML = `<div class="just-eyes">👀</div>`;
+                    break;
+                default:
+                    // Standard heart for generic cards
+                    animStage.innerHTML = `<div style="font-size:5rem; animation: pulse 1s infinite;">❤️</div>`;
+            }
+
+            // Show Overlay
+            overlay.classList.add('active');
+            
+            // Start Confetti
+            startConfetti();
+        }
+
+        function closeOverlay() {
+            overlay.classList.remove('active');
+            stopConfetti();
+        }
+
+        // Close on clicking outside modal content
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                closeOverlay();
+            }
+        });
+
+        // 3. Confetti Engine
+        let particles = [];
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createParticle() {
+            const colors = ['#e91e63', '#ff4081', '#f8bbd0', '#ffc1e3', '#c51162'];
+            return {
+                x: Math.random() * canvas.width,
+                y: -10,
+                size: Math.random() * 8 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speedY: Math.random() * 3 + 2,
+                speedX: Math.random() * 2 - 1,
+                rotation: Math.random() * 360,
+                rotationSpeed: Math.random() * 5 - 2.5
+            };
+        }
+
+        function startConfetti() {
+            particles = [];
+            // Initial burst
+            for (let i = 0; i < 100; i++) {
+                particles.push(createParticle());
+            }
+            if (!animationId) {
+                animateConfetti();
+            }
+        }
+
+        function stopConfetti() {
+            cancelAnimationFrame(animationId);
+            animationId = null;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Add new particles occasionally
+            if (particles.length < 200) {
+                particles.push(createParticle());
+            }
+
+            particles.forEach((p, index) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+
+                // Reset if off screen
+                if (p.y > canvas.height) {
+                    particles[index] = createParticle(); // Recycle particle
+                }
+            });
+
+            animationId = requestAnimationFrame(animateConfetti);
+        }
+    </script>
+</body>
+</html>
